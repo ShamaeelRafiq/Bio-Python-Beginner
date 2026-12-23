@@ -27,3 +27,4 @@ print(my_sum)
 print("learning vs code + google colab")
 #variables and data types
 student = "rahul"
+age = 22
