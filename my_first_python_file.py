@@ -24,3 +24,4 @@ hopefully i will be able to complete it on time.
 #variables in python
 my_sum = 2+3 #integer
 print(my_sum)
+print("learning vs code + google colab")
