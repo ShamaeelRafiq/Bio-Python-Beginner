@@ -268,7 +268,6 @@ print(numbers)  # [20, 30, 50]
 #This works for a list but gives a TypeError for a string because strings do not support direct character assignment.
 
 #25
-
 genes = ["TP53", "BRCA1", "TP53", "EGFR", "BRCA1"]
 
 print(genes.count("TP53"))
@@ -278,4 +277,186 @@ genes.remove("EGFR")
 genes.append("MYC")
 print(genes)
 
-#26
+#26 
+gene_data = ("BRCA1", 1200, 45.6, True)
+
+print(gene_data[0])    # gene name :'BRCA1'
+print(gene_data[1])     # gene length : 1200
+print(gene_data[-1])   # last element : True
+print(gene_data[:2])    # first two elements : ('BRCA1', 1200)
+
+#27
+gene_data = ("TP53", "TP53", "BRCA1", "EGFR") 
+
+print(gene_data.count("TP53")) #output: 2
+print(gene_data.index("BRCA1")) #output: 2
+print(gene_data[-1]) #output: EGFR
+
+#28
+a = (25)
+b = (25,)
+
+print(type(a)) #output: < class 'int'>
+print(type(b)) #output: <class 'tuple'>
+
+#b is the tuple, because the comma makes a tuple, not the parentheses.
+"""a = (25): the parentheses only group the expression, So this is the same as a = 25, and it prints <class 'int'>.
+• b = (25,): the trailing comma tells Python this is a one-item tuple, so it prints <class 'tuple'>."""
+
+#29
+"""It fails with TypeError: 'tuple' object does not support item assignment because tuples are immutable,once created, their items can't be replaced."""
+sample = ("DNA_01", 500, 42.5)
+new_sample = sample[:1] + (700,) + sample[2:]
+
+print(new_sample)  # ('DNA_01', 700, 42.5)
+print(sample)      # ('DNA_01', 500, 42.5)
+
+#30
+genes = ["TP53", "BRCA1", "TP53", "EGFR", "BRCA1"]
+unique_genes = set(genes)
+
+print(unique_genes) #output: {'TP53', 'BRCA1', 'EGFR'}
+print(len(unique_genes)) #output: 3
+
+# the number of set elements differs from the list length because set is a collection of unique items i.e duplicate values are not allowed in a set.
+# no the output order is not guaranteed.
+
+#31
+numbers  = {10, 20, 30, 40}
+
+numbers.add(50)
+numbers.remove(20)
+numbers.discard(100)
+print(numbers)
+
+"""discard(100) raises no error because it's designed to mean "remove this if it's there". 
+Since 100 isn't in the set, it simply does nothing.
+ remove(100) would raise a KeyError, so use it when a missing item should be treated as a problem."""
+
+#32
+genes = {"BRCA1", "TP53", "EGFR"}
+
+print("BRCA1" in genes) # output: True, this statement work as we use the in operator to check whether BRCA1 is present in the set.
+print(genes[0]) # output gives error as there is no fixed order in a set.Sets are unordered, so there's no "first" item and no indexing.
+
+#33
+'''remove("MYC") raises KeyError: 'MYC', while discard("MYC") does nothing and your program carries on.
+
+This matters because it decides whether a missing item gets noticed:
+
+Use remove() when MYC should be there. The error alerts you to a problem, such as a typo ("Myc"), the wrong gene list or data that failed to load.
+Use discard() when absence is fine.For example, when filtering unwanted genes out of a sample, you only care that MYC is gone afterwards.
+
+Using discard() carelessly can hide bugs, leaving you with wrong results and no warning.'''
+
+#34
+gene_info = {
+    "gene_name":"BRCA1",
+     "chromosome":17, 
+     "gene_length":1200, 
+     "gc_content":25.6,
+      "is_coding":True}
+
+print(gene_info["gene_name"])
+print(gene_info["gc_content"])
+
+#35 
+gene_info = {"gene": "BRCA1", "length": 1200, "gene": "TP53"}
+
+print(gene_info) #{'gene': 'TP53', 'length': 1200}
+print(gene_info["gene"]) #TP53
+
+'''duplicate keys in a dictionary are keys that store the same value i.e. one key has two or more different values as shown in the question.
+dictionary keys must be unique and when the same key appears multiple times, the key is updated. and the last key is prints'''
+
+#36 
+sample = {"sample_id": "S01", "read_count": 2500, "quality": 95}
+
+sample.update({
+    "organism":"Human",
+    "read_count":3000})
+
+print(sample.get("quality"))
+print(sample.get("gc_content",0))
+
+removed_value = sample.pop("quality")
+
+print(sample)
+print(removed_value)
+
+#37
+
+gene_info = {"gene": "EGFR", "length": 1900, "chromosome": "7"}
+print(gene_info.keys()) #output: dict_keys(['gene', 'length', 'chromosome'])
+print(gene_info.values()) #output: dict_values(['EGFR', 1900, '7'])
+print(gene_info.items() #output: dict_items([('gene', 'EGFR'), ('length', 1900), ('chromosome', '7')])
+
+#keys() – Returns all the keys in a dictionary.
+#values() – Returns all the values in a dictionary.
+#items() – Returns all key-value pairs in a dictionary.
+
+#38
+gene_info = {"gene": "BRCA1", "length": 1200, "chromosome": "17"}
+print("gene" in gene_info) #output: BRCA1
+print("BRCA1" in gene_info) #output: False
+print("BRCA1" in gene_info.values()) #output: True
+
+"""Key membership: Checks whether a key exists in a dictionary using in.
+Value membership: Checks whether a value exists using in with .values()."""
+
+
+
+#39.
+sample = {
+    "sample_id": "S01", 
+    "organism": "Human", 
+    "measurements": {"gc_content": 48.5,
+"read_count": 5000}}
+
+print(sample["sample_id"])
+print(sample["organism"])
+print(sample["measurements"]["gc_content"])
+print(sample["measurements"]["read_count"])
+sample["measurements"]["read_count"] = 6500
+print(sample)
+
+
+#40. Predict the output and explain why the original dictionary remains unchanged in this example.
+sample = {"id": "S01", "count": 100}
+new_sample = sample.copy()
+
+new_sample["count"] = 200
+new_sample["organism"] = "Human"
+print(sample) # {'id': 'S01', 'count': 100}
+print(new_sample) # {'id': 'S01', 'count': 200, 'organism': 'Human'}
+
+"""sample.copy() creates a separate copy of the original dictionary.
+Changes made to new_sample do not affect sample.
+Therefore, the original dictionary remains unchanged."""
+
+#41. 
+"""Explain the difference between del, pop(), popitem(), and clear() for dictionaries. Write a short example of
+any two operations."""
+
+#del – Deletes a specific key-value pair using its key.
+#pop() – Removes a specific key and returns its associated value.
+#popitem() – Removes and returns the last key-value pair.
+#clear() – Removes all key-value pairs from the dictionary.
+
+sample = {"id": "S01", "count": 100}
+sample.pop("count")
+print(sample)
+
+sample = {"id": "S01", "count": 100}
+sample.clear()
+print(sample)
+
+
+#43.
+""" A student writes sample = {} and prints its type, but wants an empty set. Write the correct code and explain
+why {} does not create an empty set"""
+
+sample = set() # creates an empty set
+print(type(sample)) 
+ 
+#{} does not create an empty set as it creates in an empty dictionary. 
