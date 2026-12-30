@@ -337,7 +337,7 @@ Since 100 isn't in the set, it simply does nothing.
 genes = {"BRCA1", "TP53", "EGFR"}
 
 print("BRCA1" in genes) # output: True, this statement work as we use the in operator to check whether BRCA1 is present in the set.
-print(genes[0]) # output gives error as there is no fixed order in a set.Sets are unordered, so there's no "first" item and no indexing.
+#print(genes[0]) # output gives error as there is no fixed order in a set.Sets are unordered, so there's no "first" item and no indexing.
 
 #33
 '''remove("MYC") raises KeyError: 'MYC', while discard("MYC") does nothing and your program carries on.
