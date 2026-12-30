@@ -201,7 +201,8 @@ print(len(gene))
 
 #18
 gene = "BRCA1"
-print(gene[1:])
+new_gene = "A" + gene[1:]
+print(new_gene)
 
 #19
 sample_name = " dna_sample_01 "
@@ -264,6 +265,12 @@ numbers = [10, 20, 30]
 numbers.pop()
 numbers.append(50)
 print(numbers)  # [20, 30, 50]
+
+# or
+numbers = [10, 20, 30]
+numbers[1] = 50
+
+print(numbers)
 
 #This works for a list but gives a TypeError for a string because strings do not support direct character assignment.
 
@@ -352,9 +359,9 @@ Using discard() carelessly can hide bugs, leaving you with wrong results and no 
 #34
 gene_info = {
     "gene_name":"BRCA1",
-     "chromosome":17, 
+     "chromosome":"17", 
      "gene_length":1200, 
-     "gc_content":25.6,
+     "gc_content":45.6,
       "is_coding":True}
 
 print(gene_info["gene_name"])
@@ -397,7 +404,7 @@ print(gene_info.items()) #output: dict_items([('gene', 'EGFR'), ('length', 1900)
 
 #38
 gene_info = {"gene": "BRCA1", "length": 1200, "chromosome": "17"}
-print("gene" in gene_info) #output: BRCA1
+print("gene" in gene_info) #output: True
 print("BRCA1" in gene_info) #output: False
 print("BRCA1" in gene_info.values()) #output: True
 
@@ -452,7 +459,7 @@ sample.clear()
 print(sample)
 
 
-#43.
+#42.
 """ A student writes sample = {} and prints its type, but wants an empty set. Write the correct code and explain
 why {} does not create an empty set"""
 
