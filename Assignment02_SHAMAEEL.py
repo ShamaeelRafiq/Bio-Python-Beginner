@@ -389,7 +389,7 @@ print(removed_value)
 gene_info = {"gene": "EGFR", "length": 1900, "chromosome": "7"}
 print(gene_info.keys()) #output: dict_keys(['gene', 'length', 'chromosome'])
 print(gene_info.values()) #output: dict_values(['EGFR', 1900, '7'])
-print(gene_info.items() #output: dict_items([('gene', 'EGFR'), ('length', 1900), ('chromosome', '7')])
+print(gene_info.items()) #output: dict_items([('gene', 'EGFR'), ('length', 1900), ('chromosome', '7')])
 
 #keys() – Returns all the keys in a dictionary.
 #values() – Returns all the values in a dictionary.
